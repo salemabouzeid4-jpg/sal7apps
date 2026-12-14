@@ -1151,7 +1151,7 @@
   <script>
     const SUPABASE_URL = 'https://rllotlddwnagjcrryqxd.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_ZLErRElvw8WJUAFgDz5OZQ_0YsNzqiL';
-    const BACKEND_URL = window.SALH_BACKEND_URL || 'http://localhost:3000';
+    const BACKEND_URL = window.SALH_BACKEND_URL || 'https://sal7apps-y5e0qv41.back4.app';
 
     // إعدادات التليجرام (تُستخدم كمسار بديل إذا لم يرد السيرفر أو لم يُفعّل بعد)
     const SALH_TELEGRAM_CONFIG = Object.assign({
@@ -2691,3 +2691,23 @@
   </script>
 </body>
 </html>
+```[cite: 5]
+
+### خطوات الحفظ والاختبار بعد التعديل
+
+<Steps>
+  <Step subtitle="محرر النصوص" title="حفظ الملف المحدث باسم index.html">
+    انسخ الكود أعلاه واحفظه في ملف `index.html` بالترميز `UTF-8` (`Ctrl + S`).
+    *Verification:* يظهر `[https://sal7apps-y5e0qv41.back4.app](https://sal7apps-y5e0qv41.back4.app)` داخل الملف عند البحث عن `BACKEND_URL` بـ `Ctrl + F`.
+  </Step>
+  <Step subtitle="استضافة الواجهة الأمامية" title="رفع الملف وإعادة تحميل الصفحة بقوة">
+    ارفع `index.html` مكان الملف القديم، ثم افتح الصفحة في المتصفح واضغط `Ctrl + F5` لتفريغ الكاش القديم.
+    *Verification:* عند إرسال طلب صيانة أو شراء منتج لا تظهر رسالة تعطل السيرفر ويصل الطلب عبر `[https://sal7apps-y5e0qv41.back4.app](https://sal7apps-y5e0qv41.back4.app)`.
+  </Step>
+</Steps>
+
+<ElicitationsGroup message="اختر الخطوة التالية بعد رفع الملف:">
+  <Elicitation label="اختبار إرسال الطلب الآن" query="رفعت ملف index.html المحدث، كيف أختبر وصول الطلب للفني الآن؟"/>
+  <Elicitation label="الطلب ما زال يعطي فني نشط غير موجود" query="رفعت الملف والرابط محدث لكن ما زال يظهر لم يُعثر على فني نشط."/>
+  <Elicitation label="مراجعة Runtime Logs" query="أريد التأكد أن سيرفر Back4App يستقبل طلبات /api/dispatch-order في Runtime Logs."/>
+</ElicitationsGroup>
